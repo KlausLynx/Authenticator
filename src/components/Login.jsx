@@ -96,6 +96,20 @@ export const LoginForm = () => {
                     >
                         {isSubmitting ? 'Signing in...' : 'Sign In'}
                     </button>
+                    <div className="mt-4 flex items-center justify-between">
+                        <p className="text-center text-sm text-gray-500">
+                            Don't have an account?
+                            <button
+                                type="button"
+                                className="font-semibold text-orange-500 hover:text-orange-600 focus:outline-none"
+                                onClick={() => {
+                                    // Handle signup navigation
+                                }}
+                            >
+                                    &nbsp;&nbsp;Sign up
+                            </button>
+                        </p>
+                    </div>
                 </form>
             </div>
         </div>
