@@ -1,7 +1,9 @@
 import { useForm } from 'react-hook-form'
+import { useNavigate } from 'react-router';
 
 export const LoginForm = () => {
     const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm();
+    const navigate = useNavigate()
     const token = 'your_token_here';
 
     const onSubmit = (data) => {
@@ -23,7 +25,7 @@ export const LoginForm = () => {
         focus:outline-none focus:ring-2 focus:ring-orange-500`;
 
     return (
-        <div className="flex min-h-screen items-center justify-center p-4 bg-black/5">
+        <div className="flex min-h-screen items-center justify-center p-4 bg-[#1C1C1F]">
             <div className="relative flex w-full max-w-[500px] flex-col overflow-hidden rounded-lg bg-[#1c1c1f] text-white shadow-[0_0_20px_#c2410c] md:flex-row md:items-center">
 
                 <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-br from-[#c2552d] to-[#3a1f17]
@@ -103,7 +105,7 @@ export const LoginForm = () => {
                                 type="button"
                                 className="font-semibold text-orange-500 hover:text-orange-600 focus:outline-none"
                                 onClick={() => {
-                                    // Handle signup navigation
+                                    navigate("/signup")
                                 }}
                             >
                                     &nbsp;&nbsp;Sign up

@@ -1,10 +1,12 @@
 import { useForm, useWatch } from 'react-hook-form';
+import { useNavigate } from 'react-router';
 
-export  const SignUpForm = () => {
+export const SignUpForm = () => {
     const { register, handleSubmit, control, formState: { errors, isSubmitting }, reset } = useForm();
+    const navigate = useNavigate()
     const password = useWatch({ control, name: 'password', defaultValue: '' });
     const onSubmit = (data) => {
-        console.log(data);
+        localStorage.setItem('formData', JSON.stringify(data))
         reset();
     };
 
@@ -16,7 +18,7 @@ export  const SignUpForm = () => {
         focus:outline-none focus:ring-2 focus:ring-orange-500`;
 
     return (
-        <div className="flex min-h-screen items-center justify-center p-4 bg-black/5">
+        <div className="flex min-h-screen items-center justify-center p-4 bg-[#1C1C1F]">
             <div className="relative flex flex-col bg-[#1c1c1f] text-white max-w-[500px] rounded-lg shadow-[0_0_20px_#c2410c] p-4 md:flex-row md:items-center overflow-hidden">
                 <div className="absolute top-0 inset-x-0 h-44 bg-gradient-to-br from-[#c2552d] to-[#3a1f17] 
                 [clip-path:polygon(0_0,100%_0,0_100%,0_100%)]
@@ -104,9 +106,10 @@ export  const SignUpForm = () => {
                         <div className="mb-4">
                             <div className="flex justify-between items-center">
                                 <label htmlFor="age" className="text-sm">Are you above 18?</label>
-                                <input type="checkbox" id="age" {...register('age')} />
+                                <input type="checkbox" id="age" {...register('age', {required: 'You must be above 18 years old'})} />
                             </div>
                         </div>
+                        {errors.age && <p className='text-red-500 text-sm'>{errors.age.message}</p> }
                         <button type="submit" className='w-full rounded-md bg-[#c2552d] py-2 font-semibold transition
                             hover:bg-[#c2410c] focus:outline-none focus:ring-2 focus:ring-orange-500
                             disabled:cursor-not-allowed disabled:opacity-60' disabled={isSubmitting}>
@@ -119,7 +122,7 @@ export  const SignUpForm = () => {
                                     type="button"
                                     className="font-semibold text-orange-500 hover:text-orange-600 focus:outline-none"
                                     onClick={() => {
-                                        // Handle signup navigation
+                                        navigate('/login')
                                     }}
                                 >
                                         &nbsp;&nbsp;Login in
