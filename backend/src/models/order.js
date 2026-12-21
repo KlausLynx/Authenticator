@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 
+// Individual products within an order
 const lineItemSchema = new mongoose.Schema(
     {
         shopifyLineItemId: {
@@ -39,6 +40,56 @@ const lineItemSchema = new mongoose.Schema(
     { _id: false }
 );
 
+// Shopify location assignments
+// An order may be fulfilled by multiple locations.
+const fulfillmentAssignmentSchema = new mongoose.Schema(
+    {
+        shopifyFulfillmentOrderId: {
+            type: String,
+            required: true,
+        },
+
+        shopifyLocationId: {
+            type: String,
+            default: null,
+        },
+
+        locationName: {
+            type: String,
+            default: "",
+        },
+
+        // Items allocated to this fulfillment location
+        lineItems: [
+            {
+                shopifyLineItemId: {
+                    type: String,
+                    required: true,
+                },
+
+                quantity: {
+                    type: Number,
+                    required: true,
+                    min: 1,
+                },
+            },
+        ],
+
+        // Shopify fulfillment order status
+        status: {
+            type: String,
+            default: "open",
+        },
+
+        assignedAt: {
+            type: Date,
+            default: null,
+        },
+    },
+    { _id: false }
+);
+
+// Main order schema
 const orderSchema = new mongoose.Schema(
     {
         shopifyOrderId: {
@@ -52,6 +103,7 @@ const orderSchema = new mongoose.Schema(
             required: true,
         },
 
+        // Customer information
         customer: {
             name: String,
             email: String,
@@ -63,6 +115,7 @@ const orderSchema = new mongoose.Schema(
             default: [],
         },
 
+        // Customer delivery address
         shippingAddress: {
             name: String,
             address1: String,
@@ -79,6 +132,25 @@ const orderSchema = new mongoose.Schema(
             default: "",
         },
 
+        // NEW: Customer's fulfillment method
+        fulfillmentMethod: {
+            type: String,
+            enum: [
+                "shipping",
+                "local_delivery",
+                "store_pickup",
+                "unknown",
+            ],
+            default: "unknown",
+        },
+
+        // NEW: Shopify location assignments
+        fulfillmentAssignments: {
+            type: [fulfillmentAssignmentSchema],
+            default: [],
+        },
+
+        // Internal warehouse workflow
         warehouseStatus: {
             type: String,
             enum: [
@@ -93,6 +165,7 @@ const orderSchema = new mongoose.Schema(
             default: "awaiting_review",
         },
 
+        // Staff member responsible for the order
         assignedTo: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "User",
@@ -104,6 +177,7 @@ const orderSchema = new mongoose.Schema(
             default: "",
         },
 
+        // Shipment tracking
         trackingNumber: {
             type: String,
             default: "",
@@ -129,6 +203,7 @@ const orderSchema = new mongoose.Schema(
             default: null,
         },
 
+        // Order financial information
         totalAmount: {
             type: Number,
             required: true,
@@ -149,9 +224,15 @@ const orderSchema = new mongoose.Schema(
             required: true,
         },
 
+        // Manager approval workflow
         approvalStatus: {
             type: String,
-            enum: ["not_required", "pending", "approved", "rejected"],
+            enum: [
+                "not_required",
+                "pending",
+                "approved",
+                "rejected",
+            ],
             default: "not_required",
         },
 
@@ -181,6 +262,7 @@ const orderSchema = new mongoose.Schema(
             default: "",
         },
 
+        // Shopify synchronization
         shopifyUpdatedAt: {
             type: Date,
             default: null,
