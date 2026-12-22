@@ -1,6 +1,5 @@
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
 
-// Individual products within an order
 const lineItemSchema = new mongoose.Schema(
     {
         shopifyLineItemId: {
@@ -40,8 +39,42 @@ const lineItemSchema = new mongoose.Schema(
     { _id: false }
 );
 
-// Shopify location assignments
-// An order may be fulfilled by multiple locations.
+const fulfillmentLineItemSchema = new mongoose.Schema(
+    {
+        shopifyLineItemId: {
+            type: String,
+            required: true,
+        },
+
+        quantity: {
+            type: Number,
+            required: true,
+            min: 1,
+        },
+    },
+    { _id: false }
+);
+
+const trackingInfoSchema = new mongoose.Schema(
+    {
+        trackingNumber: {
+            type: String,
+            default: "",
+        },
+
+        trackingCompany: {
+            type: String,
+            default: "",
+        },
+
+        trackingUrl: {
+            type: String,
+            default: "",
+        },
+    },
+    { _id: false }
+);
+
 const fulfillmentAssignmentSchema = new mongoose.Schema(
     {
         shopifyFulfillmentOrderId: {
@@ -59,25 +92,26 @@ const fulfillmentAssignmentSchema = new mongoose.Schema(
             default: "",
         },
 
-        // Items allocated to this fulfillment location
-        lineItems: [
-            {
-                shopifyLineItemId: {
-                    type: String,
-                    required: true,
-                },
+        lineItems: {
+            type: [fulfillmentLineItemSchema],
+            default: [],
+        },
 
-                quantity: {
-                    type: Number,
-                    required: true,
-                    min: 1,
-                },
-            },
-        ],
+        trackingInfo: {
+            type: [trackingInfoSchema],
+            default: [],
+        },
 
-        // Shopify fulfillment order status
         status: {
             type: String,
+            enum: [
+                "open",
+                "picking",
+                "packing",
+                "ready_to_ship",
+                "shipped",
+                "delivered",
+            ],
             default: "open",
         },
 
@@ -85,11 +119,20 @@ const fulfillmentAssignmentSchema = new mongoose.Schema(
             type: Date,
             default: null,
         },
+
+        shippedAt: {
+            type: Date,
+            default: null,
+        },
+
+        deliveredAt: {
+            type: Date,
+            default: null,
+        },
     },
     { _id: false }
 );
 
-// Main order schema
 const orderSchema = new mongoose.Schema(
     {
         shopifyOrderId: {
@@ -103,7 +146,6 @@ const orderSchema = new mongoose.Schema(
             required: true,
         },
 
-        // Customer information
         customer: {
             name: String,
             email: String,
@@ -115,7 +157,6 @@ const orderSchema = new mongoose.Schema(
             default: [],
         },
 
-        // Customer delivery address
         shippingAddress: {
             name: String,
             address1: String,
@@ -132,7 +173,6 @@ const orderSchema = new mongoose.Schema(
             default: "",
         },
 
-        // NEW: Customer's fulfillment method
         fulfillmentMethod: {
             type: String,
             enum: [
@@ -144,13 +184,11 @@ const orderSchema = new mongoose.Schema(
             default: "unknown",
         },
 
-        // NEW: Shopify location assignments
         fulfillmentAssignments: {
             type: [fulfillmentAssignmentSchema],
             default: [],
         },
 
-        // Internal warehouse workflow
         warehouseStatus: {
             type: String,
             enum: [
@@ -165,7 +203,6 @@ const orderSchema = new mongoose.Schema(
             default: "awaiting_review",
         },
 
-        // Staff member responsible for the order
         assignedTo: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "User",
@@ -177,33 +214,6 @@ const orderSchema = new mongoose.Schema(
             default: "",
         },
 
-        // Shipment tracking
-        trackingNumber: {
-            type: String,
-            default: "",
-        },
-
-        trackingCompany: {
-            type: String,
-            default: "",
-        },
-
-        trackingUrl: {
-            type: String,
-            default: "",
-        },
-
-        shippedAt: {
-            type: Date,
-            default: null,
-        },
-
-        deliveredAt: {
-            type: Date,
-            default: null,
-        },
-
-        // Order financial information
         totalAmount: {
             type: Number,
             required: true,
@@ -261,7 +271,6 @@ const orderSchema = new mongoose.Schema(
             default: "",
         },
 
-        // Shopify synchronization
         shopifyUpdatedAt: {
             type: Date,
             default: null,
