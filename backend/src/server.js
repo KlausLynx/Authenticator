@@ -1,6 +1,7 @@
 require('dotenv').config()
 const mongoose = require('mongoose')
 const express = require('express')
+const cookieParser = require("cookie-parser");
 const cors = require('cors')
 const dns = require('dns')
 dns.setServers(['8.8.8.8', '1.1.1.1'])
@@ -11,6 +12,7 @@ const app = express()
 // Middleware
 app.use(express.json())
 app.use(cors())
+app.use(cookieParser());
 
 // test route
 app.get('/', (req, res) => {
