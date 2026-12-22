@@ -2,14 +2,12 @@ const mongoose = require('mongoose');
 
 const activityLogSchema = new mongoose.Schema(
     {
-        // Staff member who performed the action
         performedBy: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "User",
             default: null,
         },
 
-        // Where the action originated
         source: {
             type: String,
             enum: [
@@ -22,7 +20,6 @@ const activityLogSchema = new mongoose.Schema(
             required: true,
         },
 
-        // Category of the activity
         category: {
             type: String,
             enum: [
@@ -37,33 +34,29 @@ const activityLogSchema = new mongoose.Schema(
             required: true,
         },
 
-        // Specific action performed
         action: {
             type: String,
+            enum: ["ORDER_APPROVED","ORDER_REJECTED","ORDER_CANCELLED","ORDER_CREATED","INVENTORY_UPDATED","STOCK_ADJUSTED"],
             required: true,
         },
 
-        // Human-readable activity description
         description: {
             type: String,
             required: true,
         },
 
-        // Related order, if applicable
         order: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "Order",
             default: null,
         },
 
-        // Related inventory record, if applicable
         inventory: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "Inventory",
             default: null,
         },
 
-        // Shopify location associated with the activity
         shopifyLocationId: {
             type: String,
             default: null,
@@ -74,13 +67,11 @@ const activityLogSchema = new mongoose.Schema(
             default: "",
         },
 
-        // Additional non-sensitive information
         metadata: {
             type: mongoose.Schema.Types.Mixed,
             default: {},
         },
 
-        // Whether the action succeeded
         status: {
             type: String,
             enum: ["success", "failed", "pending"],

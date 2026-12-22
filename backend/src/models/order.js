@@ -224,7 +224,6 @@ const orderSchema = new mongoose.Schema(
             required: true,
         },
 
-        // Manager approval workflow
         approvalStatus: {
             type: String,
             enum: [
