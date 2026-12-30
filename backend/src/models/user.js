@@ -17,11 +17,16 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true,
     },
+    personalCode: {
+        type: String,
+        default: null,
+        select: false
+    },
     role: {
         type: String,
         required: true,
-        enum: ["admin", "manager", "warehouse", "staff"],
-        default: "staff",
+        enum: ["admin", "manager", "warehouse", "staff", "visitor"],
+        default: "visitor"
     },
     isActive: {
         type: Boolean,
