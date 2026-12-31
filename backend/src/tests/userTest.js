@@ -32,4 +32,27 @@ const testUser = async () => {
     }
 }
 
-testUser()
+// testUser()
+
+const createAdminUser = async () => {
+    try {
+        await connectDB()
+
+        const hashedPassword = await bcrypt.hash('1234567', 12)
+
+        const user = await User.create({
+            name: "Admin1",
+            email: "testadmin@aurenliving.com",
+            password: hashedPassword,
+            role: "admin"   
+        })
+
+        console.log(user)
+    } catch (err) {
+        console.error(err.message)
+    } finally {
+        await mongoose.connection.close();
+    }
+}
+
+createAdminUser()

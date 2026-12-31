@@ -1,5 +1,3 @@
-// const mongoose = require('mongoose');
-// require('dotenv').config()
 const User = require('../models/user');
 const employeeInvite = require('../models/employeeInvite');
 const crypto = require('crypto');
@@ -85,3 +83,5 @@ const employeeInviteCode = async (req, res) => {
         });
     }
 }
+
+module.exports = { employeeInviteCode };
