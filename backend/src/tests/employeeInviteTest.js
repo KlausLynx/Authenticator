@@ -10,8 +10,8 @@ const bcrypt = require('bcrypt');
 const testEmployeeInviteCode = async () => {
     try {
         await connectDb()
-        const email = 'testmanager2@aurenliving.com'
-        const role = 'manager'
+        const email = 'testStaff@aurenliving.com'
+        const role = 'staff'
         const admin = await User.findOne({ role: 'admin' });
 
         if(!admin) {
@@ -22,7 +22,7 @@ const testEmployeeInviteCode = async () => {
             console.log('Fields are required')
         }
 
-        const allowedRoles = ['manager', 'admin']
+        const allowedRoles = ['manager', 'admin', 'staff']
         
         if(!allowedRoles.includes(role)) {
             console.log('role doesnt exist')
@@ -45,7 +45,8 @@ const testEmployeeInviteCode = async () => {
             )
         }
 
-        const personalCode = crypto.randomBytes(16).toString('hex');
+        const Code = crypto.randomBytes(16).toString('hex');
+        const personalCode = `${role}-${Code}`
         const hashedCode = await bcrypt.hash(personalCode, 10);
 
         const newInvite = await employeeInvite.create({
