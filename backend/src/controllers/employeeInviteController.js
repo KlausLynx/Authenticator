@@ -56,7 +56,8 @@ const employeeInviteCode = async (req, res) => {
             })
         }
 
-        const personalCode = crypto.randomBytes(16).toString('hex');
+        const Code = crypto.randomBytes(16).toString('hex');
+        const personalCode = `${role}-${Code}`
         const hashedCode = await bcrypt.hash(personalCode, 10);
 
         const newInvite = await employeeInvite.create({
